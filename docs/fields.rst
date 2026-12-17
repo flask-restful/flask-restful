@@ -224,8 +224,8 @@ structures and render them appropriately. ::
     >>> address2 = {'addr1': '555 nowhere', 'city': 'New York', 'state': 'NY', 'zip': '10468'}
     >>> data = { 'name': 'bob', 'billing_address': address1, 'shipping_address': address2}
     >>>
-    >>> json.dumps(marshal_with(data, resource_fields))
-    '{"billing_address": {"line 1": "123 fake street", "line 2": null, "state": "NY", "zip": "10468", "city": "New York"}, "name": "bob", "shipping_address": {"line 1": "555 nowhere", "line 2": null, "state": "NY", "zip": "10468", "city": "New York"}}'
+    >>> json.dumps(marshal(data, resource_fields))
+    '{"name": "bob", "billing_address": {"line 1": "123 fake street", "line 2": null, "city": "New York", "state": "NY", "zip": "10468"}, "shipping_address": {"line 1": "555 nowhere", "line 2": null, "city": "New York", "state": "NY", "zip": "10468"}}'
 
 This example uses two ``Nested`` fields. The ``Nested`` constructor takes a
 dict of fields to render as sub-fields. The important difference between
@@ -240,11 +240,14 @@ example ``data.addr1`` was the location attribute. Remember: ``Nested`` and
 Use :class:`~fields.Nested` with :class:`~fields.List` to marshal lists of more
 complex objects: ::
 
-    user_fields = {
-        'id': fields.Integer,
-        'name': fields.String,
-    }
+    >>> user_fields = {'id': fields.Integer, 'name': fields.String}
+    >>> user_list_fields = {'users': fields.List(fields.Nested(user_fields))}
+    >>> users = [{'id': 1, 'name': 'Ada', 'role': 'admin'}]
+    >>> json.dumps(marshal({'users': users}, user_list_fields))
+    '{"users": [{"id": 1, "name": "Ada"}]}'
 
-    user_list_fields = {
-        fields.List(fields.Nested(user_fields)),
-    }
+For a top-level list, pass the list and the fields for a single user directly
+to :func:`marshal`::
+
+    >>> json.dumps(marshal(users, user_fields))
+    '[{"id": 1, "name": "Ada"}]'
