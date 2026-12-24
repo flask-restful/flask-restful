@@ -5,6 +5,7 @@ import re
 
 import aniso8601
 import pytz
+import six
 
 # Constants for upgrading date-based intervals to full datetimes.
 START_OF_DAY = time(0, 0, 0, tzinfo=pytz.UTC)
@@ -236,13 +237,13 @@ class int_range(object):
 
 def boolean(value):
     """Parse the string ``"true"`` or ``"false"`` as a boolean (case
-    insensitive). Also accepts ``"1"`` and ``"0"`` as ``True``/``False``
-    (respectively). If the input is from the request JSON body, the type is
-    already a native python boolean, and will be passed through without
-    further parsing.
+    insensitive). Accepts ``1`` and ``0`` as integers or strings, returning
+    ``True`` and ``False`` respectively. Native booleans pass through unchanged.
     """
     if isinstance(value, bool):
         return value
+    if isinstance(value, six.integer_types):
+        value = str(value)
 
     if not value:
         raise ValueError("boolean type must be non-null")

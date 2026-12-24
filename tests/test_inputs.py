@@ -191,6 +191,14 @@ class TypesTestCase(unittest.TestCase):
         assert_equal(inputs.boolean(True), True)
         assert_equal(inputs.boolean(False), False)
 
+    def test_boolean_with_integer_flags(self):
+        self.assertIs(inputs.boolean(0), False)
+        self.assertIs(inputs.boolean(1), True)
+
+    def test_boolean_rejects_other_integers(self):
+        for value in (-1, 2):
+            self.assertRaises(ValueError, inputs.boolean, value)
+
     def test_bad_boolean(self):
         assert_raises(ValueError, lambda: inputs.boolean("blah"))
 
