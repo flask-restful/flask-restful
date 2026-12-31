@@ -438,6 +438,23 @@ class ReqParseTestCase(unittest.TestCase):
                                                 'string or the request\'s '
                                                 'cookies'}))
 
+    def test_required_view_args_message(self):
+        app = Flask(__name__)
+        with app.app_context():
+            req = Request.from_values("/bubble")
+            req.view_args = {}
+            for location, expected in [
+                ('view_args', 'the URL'),
+                (['view_args', 'args'], 'the URL or the query string'),
+            ]:
+                parser = RequestParser()
+                parser.add_argument('foo', required=True, location=location)
+                with self.assertRaises(exceptions.BadRequest) as error:
+                    parser.parse_args(req)
+                self.assertEqual(error.exception.data['message'], {
+                    'foo': 'Missing required parameter in ' + expected
+                })
+
     def test_parse_error_bundling(self):
         app = Flask(__name__)
         app.config['BUNDLE_ERRORS'] = True
