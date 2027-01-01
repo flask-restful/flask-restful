@@ -24,4 +24,8 @@ installed if you use ``pip``):
 
 * `Flask <http://flask.pocoo.org>`_ version 0.10 or greater
 
-Flask-RESTful requires Python version 2.7, 3.4, 3.5, 3.6 or 3.7
+The package metadata currently advertises Python 2.7 and Python 3.4 through 3.8.
+Flask-RESTful does not declare a ``python_requires`` constraint, so check the
+Python versions supported by the Flask release you install before choosing an
+environment. Newer Flask releases may require a newer Python version than the
+list above.
