@@ -7,7 +7,7 @@ A ``Makefile`` is included to take care of setting up a virtualenv for running t
 
     $ make test
 
-To change the Python version used to run the tests (default is Python 2.7), change the ``PYTHON_MAJOR`` and ``PYTHON_MINOR`` variables at the top of the ``Makefile``.
+The test matrix targets Python 3.8 and newer. To change the Python version used to run the tests, change the ``PYTHON_MAJOR`` and ``PYTHON_MINOR`` variables at the top of the ``Makefile``.
 
 You can run on all supported versions with::
 
@@ -26,6 +26,6 @@ Alternately, if you push changes to your fork on Github, Travis will run the tes
 for your branch automatically.
 
 A Tox config file is also provided so you can test against multiple python
-versions locally (2.7, 3.4, 3.5, 3.6, 3.7) ::
+versions locally (3.8 and newer) ::
 
     $ tox
